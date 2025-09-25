@@ -2,9 +2,9 @@
 ## Notes
 Multiple Player Characters have been created to prevent issues with having numerous types of wall-running on a single character.
 
-BP_ThirdPersonCharacter_Spiderman is able to free-run along walls in any direction. No Gravity is applied.
+**BP_ThirdPersonCharacter_Spiderman** is able to free-run along walls in any direction. No Gravity is applied.
 
-BP_ThirdPersonCharacter_CalKestis is only able to run forward along a wall. Gravity is applied and will drag the player down in an arc. The player is able to jump between walls so as not to lose momentum and fall off.
+**BP_ThirdPersonCharacter_CalKestis** is only able to run forward along a wall. Gravity is applied and will drag the player down in an arc. The player is able to jump between walls so as not to lose momentum and fall off.
 
 ## Sprint 1
 ### Commit 1

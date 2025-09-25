@@ -16,4 +16,18 @@
 *  encountered a bug where the player character will detach from the wall
 *  fixed the issue of player characters' rotation not going back to normal when detaching from the wall
 
-##Sprint 3
+## Sprint 3
+## Commit notes
+- new player character added so the code from the previous wall running doesnt interfere with this one
+- added wall detection
+- enumeration
+- character snaps to wall
+- why is he skidding??
+-Player character now falls off wall after a short duration
+- player character is now pulled down in an arc when running along the wall for a short duration
+- player can no longer use WASD when running on wall
+- character is now able to jump between walls
+
+- Fixed issue of free wall running in circle
+- Player character can now snap on/off sphere
+- player character now automatically snaps to ground when close

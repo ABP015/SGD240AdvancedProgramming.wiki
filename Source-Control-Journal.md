@@ -15,3 +15,5 @@
 *  Player character can now run along a sphere
 *  encountered a bug where the player character will detach from the wall
 *  fixed the issue of player characters' rotation not going back to normal when detaching from the wall
+
+##Sprint 3

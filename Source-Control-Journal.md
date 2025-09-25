@@ -1,5 +1,5 @@
 # Task 2
-## Notes
+## Note:
 Multiple Player Characters have been created to prevent issues with having numerous types of wall-running on a single character.
 
 **BP_ThirdPersonCharacter_Spiderman** is able to free-run along walls in any direction. No Gravity is applied.

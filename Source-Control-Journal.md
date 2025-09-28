@@ -70,8 +70,8 @@ Wall Running and Timer
 Start Wall Run
 
 * Created a new event StartWallRun, and if wall running is set to true, movement mode will be changed to flying.
-* Called StartWallRun before the timer by event MoveAlongWall
-* Changed the acceleration and max fly speed of the Player Character to 2000 when on the wall, so the player runs slightly faster than normal on the wall
+* Called StartWallRun before the timer by event MoveAlongWall.
+* Changed the acceleration and max fly speed of the Player Character to 2000 when on the wall, so the player runs slightly faster than normal on the wall.
 
 Stop Wall Run
 

@@ -6,7 +6,7 @@ Multiple Player Characters have been created to prevent issues with having numer
 
 **BP_ThirdPersonCharacter_CalKestis** is only able to run forward along a wall. Gravity is applied and will drag the player down in an arc. The player is able to jump between walls so as not to lose momentum and fall off.
 
-## Sprint 1
+## Sprint 1: Spiderman
 ### Commit 1
 Attaching To The Wall
 

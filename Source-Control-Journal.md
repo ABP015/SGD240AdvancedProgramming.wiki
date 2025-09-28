@@ -7,6 +7,7 @@ Multiple Player Characters have been created to prevent issues with having numer
 **BP_ThirdPersonCharacter_CalKestis** is only able to run forward along a wall. Gravity is applied and will drag the player down in an arc. The player is able to jump between walls so as not to lose momentum and fall off.
 
 ## Sprint 1: Spiderman
+First, I created a new project using Unreal Engine's third-person template. I used the default third-person player character as a starting point for my code. 
 ### Commit 1
 Attaching To The Wall
 

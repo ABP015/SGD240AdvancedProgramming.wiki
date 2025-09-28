@@ -65,7 +65,7 @@ Wall Running and Timer
 * Used a wall trace normal and the cross product to ensure the player is facing the correct direction when on the wall using a select float. 
 * Made a vector using only the x and y, as the z is not needed yet, and set the movement mode to flying when the player character is attached to the wall. 
 * Set a timer by a new event, MoveAlongWall, looped the timer, and adjusted the time as needed. The player can now run along the wall.
-* Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, and I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time), I called a new function, StopWallRun.
+* Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, and I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time). I called a new function, StopWallRun.
 
 Start Wall Run
 

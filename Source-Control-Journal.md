@@ -43,7 +43,23 @@ Detaching from the wall
 *  Encountered a few issues whilst working on this section, so I decided to branch from an earlier commit and continue from there. I didn't roll back and delete it as I was planning to go back and fix it later.
 
 ## Sprint 3: Cal Kestis
-## Commit notes
+## Commit 9: Wall Detection
+Wall Detection
+* Same as last time, bind to shift to a new event. This is called to attach the player character to a wall.
+* Used sphere trace for collision detection.
+*  branched off from the new event and set it to IsFalling. If it's true, call the trace, so the collision detection is only called when the player is in the air.
+* Multiplied the actor's right vector by a new float DistanceToWall to set the trace to determine which side the wall is on. Duplicate the trace and multiply one by negative 1, so there are separate traces for the left and right side of the player character. This creates a collision detection on either side of the player.
+* Created an enum for enumerators left and right to determine if the player character is on the left wall or the right wall, utilising the traces.
+
+
+
+Attaching to the wall
+
+* In BP_ThirdPersonCharacter_CalKestis BeginPlay, promoted the capsule components radius to a variable CapsuleRadius.
+* Created a custom event MoveAlongWall and created a new sphere trace using the capsule radius, along with the actor's location and a whole bunch of math to determine how close to the wall the player is.
+* Used the break hit result, so if it does hit, it will determine the distance between the character capsule and the wall.
+* Used a world offset to ensure the character snaps to the wall at a certain distance.
+
 - new player character added so the code from the previous wall running doesnt interfere with this one
 - added wall detection
 - enumeration

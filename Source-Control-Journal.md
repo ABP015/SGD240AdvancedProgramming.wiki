@@ -37,9 +37,9 @@ Detaching from the wall
 * Ran into an issue where the character will only walk in a circle when on the wall. I later found the issue and detached it from the rest of the blueprints.
 
 ### Commit 3 (Inactive Branch)
-*  Player character can now run along a sphere
-*  Encountered a bug where the player character will detach from the wall
-*  Fixed the issue of player characters' rotation not going back to normal when detaching from the wall
+*  Player character can now run along a sphere.
+*  Encountered a bug where the player character will detach from the wall.
+*  Fixed the issue of player characters' rotation not going back to normal when detaching from the wall.
 *  Encountered a few issues whilst working on this section, so I decided to branch from an earlier commit and continue from there. I didn't roll back and delete it as I was planning to go back and fix it later.
 
 ## Sprint 3: Cal Kestis

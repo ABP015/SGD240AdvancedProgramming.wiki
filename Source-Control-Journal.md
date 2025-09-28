@@ -28,9 +28,9 @@ Detaching from the wall
 
 * Created new event WallMovement
 * Collapsed default movement controls into a node, and if OnWall is false, the player will use default movement controls. If OnWall is true, use the new event WallMovement.
-* Using a new line trace to detect whether or not the player is still on a wall. If they aren’t call OffWall.
+* Using a new line trace to detect whether or not the player is still on a wall. If they aren’t, call OffWall.
 * If OnWall is true, the player's movement will change to run along the wall using WASD, using the actor's forward vector and right vector. The player will only be able to walk in the direction they're facing. WASD only changes character rotation.
-* In the Animation Blueprint (ABP_Manny), changed the vector length xy to just the vector length to allow the player character to use its full range of movement whilst on the wall. As ground speed is calculated from only x and y by default, it prevents the player character from using its full walk animations when on the z axis.
+* In the Animation Blueprint (ABP_Manny), changed the vector length XY to just the vector length to allow the player character to use its full range of movement whilst on the wall. As ground speed is calculated from only X and Y by default, it prevents the player character from using its full walk animations when on the Z axis.
 * Used the forward vector of the camera to configure the controls so the player character follows the direction the camera is facing when on the wall.
 * If the player aims the camera directly at the wall, the character will not move as it is trying to walk “into” the wall. To get around that, I used a select vector to determine if the character's velocity is a certain speed, then set the controls to use either the actor's forward vector or the follow camera. Player character now only uses W and the camera to determine the direction the player character runs when on the wall.
 
@@ -45,9 +45,9 @@ Detaching from the wall
 ## Sprint 3: Cal Kestis
 ### Commit 9: Wall Detection
 Wall Detection
-* Same as last time, bind to shift to a new event. This is called to attach the player character to a wall.
+* Bound shift to a new event. This is called to attach the player character to a wall.
 * Used sphere trace for collision detection.
-*  branched off from the new event and set it to IsFalling. If it's true, call the trace, so the collision detection is only called when the player is in the air.
+* Branched off from the new event and set it to IsFalling. If it's true, call the trace, so the collision detection is only called when the player is in the air.
 * Multiplied the actor's right vector by a new float DistanceToWall to set the trace to determine which side the wall is on. Duplicate the trace and multiply one by negative 1, so there are separate traces for the left and right side of the player character. This creates a collision detection on either side of the player.
 * Created an enum for enumerators left and right to determine if the player character is on the left wall or the right wall, utilising the traces.
 
@@ -63,7 +63,7 @@ Attaching to the wall
 Wall Running and Timer
 
 * Used a wall trace normal and the cross product to ensure the player is facing the correct direction when on the wall using a select float. 
-* Made a vector using only the x and y, as the z is not needed yet, and set the movement mode to flying when the player character is attached to the wall. 
+* Made a vector using only the X and Y, as the Z is not needed yet, and set the movement mode to flying when the player character is attached to the wall. 
 * Set a timer by a new event, MoveAlongWall, looped the timer, and adjusted the time as needed. The player can now run along the wall.
 * Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, and I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time). I called a new function, StopWallRun.
 
@@ -85,20 +85,20 @@ Stop Wall Run
 Ending the wall run
 
 * In the MoveAlongWall function, called StopWallRun, set the movement mode to falling if OnWall is false.
-* Branched from MoveAlongWall, and using velocity and vector length, if it's greater than .5 (less than .5 would be standing still, eg, stopped by an obstacle), if set to true, continue wall run, etc. If set to false, it calls StopWallRun.
+* Branched from MoveAlongWall, and using velocity and vector length, if it's greater than 0.5 (less than 0.5 would be standing still, eg, stopped by an obstacle), if set to true, continue wall run, etc. If set to false, it calls StopWallRun.
 
 Arcing the run
 
-* Created a float ArcAmount and a Boolean ArcRun. Connect the ArcRun to a select float and connect that to the z value.
-* Created 2 floats, one CurrentWallRunDuration and DropOffTime (set to 1)
-* Set the CurrentWallRunDuration
+* Created a float ArcAmount and a Boolean ArcRun. Connect the ArcRun to a select float and connect that to the Z value.
+* Created 2 floats, one CurrentWallRunDuration and DropOffTime (set to 1).
+* Set the CurrentWallRunDuration.
 * If the  CurrentWallRunDuration is greater than the drop off time, then subtract the  CurrentWallRunDuration from the DropOffTime and multiply that by the arc amount. Set ArcRun to true and plugged it into the Z axis. This creates an arc when running on the wall.
 * In StopWallRun and set CurrentWallRunDuration to 0 so the timer for the wall run duration resets every time the player character jumps between walls.
 
 Jumping between walls
 
 * In MoveAlongWall, connected ArcRun to the branch (as it will check if we are arcing the run), if it's false, go to trace.
-* If it's true, I used another branch (to check if the player is still in the air). If true, connected it to the trace. If false, called StopWallRun (set to walking).
+* If it's true, I used another branch (to check if the player is still in the air). If true, connect it to the trace. If false, called StopWallRun (set to walking).
 * To check if the player is still in the air, I used the velocity, and if the z value is not = to 0, then the player is still in the air. Using the DropOffTime (add 1 second to the DropOffTime), and if it's greater than the current wall run duration. Connected both to an OR condition and then attached that to the branch. Now it will only check if the z-axis is greater than 0 after the wall run has begun to prevent the player character from detaching from the wall prematurely.
 
 ### Commit 13: Jumping Between Walls

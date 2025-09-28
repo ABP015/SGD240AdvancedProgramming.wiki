@@ -23,9 +23,20 @@ Detaching from the wall
 
 ## Sprint 2
 ### Commit 2
-* Configure's movement for character_bp running on walls
-* Ran into an issue where the character will only walk in a circle when on the wall
-* test to see if GitHub will commit changes after trying to fix the previous issue
+Commit 2
+
+ Configuring movement controls
+
+* Created new event WallMovement
+* Collapsed default movement controls into a node, and if OnWall is false, the player will use default movement controls. If OnWall is true, use the new event WallMovement.
+* Using a new line trace to detect whether or not the player is still on a wall. If they aren’t call OffWall.
+* If OnWall is true, the player's movement will change to run along the wall using WASD, using the actor's forward vector and right vector. The player will only be able to walk in the direction they're facing. WASD only changes character rotation.
+* In the Animation Blueprint (ABP_Manny), changed the vector length xy to just the vector length to allow the player character to use its full range of movement whilst on the wall. As ground speed is calculated from only x and y by default, it prevents the player character from using its full walk animations when on the z axis.
+* Used the forward vector of the camera to configure the controls so the player character follows the direction the camera is facing when on the wall.
+* If the player aims the camera directly at the wall, the character will not move as it is trying to walk “into” the wall. To get around that, I used a select vector to determine if the character's velocity is a certain speed, then set the controls to use either the actor's forward vector or the follow camera. Player character now only uses w and the camera to determine the direction the player character runs when on the wall.
+
+* Ran into an issue where the character will only walk in a circle when on the wall. I later found the issue and detached it from the rest of the blurprints.
+
 ### Commit 3
 *  Player character now follows the direction of the camera when running on walls.
 *  Player character can now run along a sphere

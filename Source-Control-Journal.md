@@ -8,9 +8,18 @@ Multiple Player Characters have been created to prevent issues with having numer
 
 ## Sprint 1
 ### Commit 1
-* BP_ThirdPersonCharacter can now
-*  Walk on walls using left shift
-* Let go of the wall using spacebar/jump
+Attaching To The Wall
+
+* Bind a new event to the left shift button. This will be called so the player can attach to walls.
+* Using the actor’s location as a starting point, get a Line trace by channel for collision detection. Then, using the actor’s forward vector and multiplying it by 200, this will determine how far away an object should be from the player before the line trace registers a hit.
+* Then set the player's gravity direction by inverting the normal so the player character faces the surface that it impacts.
+* Using the move component, I was able to adjust the player's rotation to slide onto the wall instead of an instant snap.
+* Create a new Boolean OnWall. If OnWall is true, the player character's gravity direction and walk speed will be changed.
+
+Detaching from the wall
+
+* Created a new custom event, OffWall. Using the Boolean OnWall, if it's set to false, call OffWall and set gravity direction, rotation, and walk speed back to default.
+* Configure jump input so that when OnWall is true and the jump button (spacebar) is pressed, OffWall is called.
 
 ## Sprint 2
 ### Commit 2

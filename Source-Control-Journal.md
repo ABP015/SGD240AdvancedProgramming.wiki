@@ -8,7 +8,7 @@ Multiple Player Characters have been created to prevent issues with having numer
 
 ## Sprint 1: Spiderman
 First, I created a new project using Unreal Engine's third-person template. I used the default third-person player character as a starting point for my code. 
-### Commit 1
+### Commit 1: Wall Walking
 Attaching To The Wall
 
 * Bind a new event to the left shift button. This will be called so the player can attach to walls.
@@ -23,7 +23,7 @@ Detaching from the wall
 * Configure jump input so that when OnWall is true and the jump button (spacebar) is pressed, OffWall is called.
 
 ## Sprint 2: Continuing Spiderman
-### Commit 2
+### Commit 2: Movement Configuration
  Configuring movement controls
 
 * Created new event WallMovement

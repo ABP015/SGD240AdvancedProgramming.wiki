@@ -23,8 +23,6 @@ Detaching from the wall
 
 ## Sprint 2
 ### Commit 2
-Commit 2
-
  Configuring movement controls
 
 * Created new event WallMovement

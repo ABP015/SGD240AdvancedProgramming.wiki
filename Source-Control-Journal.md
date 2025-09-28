@@ -43,7 +43,7 @@ Detaching from the wall
 *  Encountered a few issues whilst working on this section, so I decided to branch from an earlier commit and continue from there. I didn't roll back and delete it as I was planning to go back and fix it later.
 
 ## Sprint 3: Cal Kestis
-## Commit 9: Wall Detection
+### Commit 9: Wall Detection
 Wall Detection
 * Same as last time, bind to shift to a new event. This is called to attach the player character to a wall.
 * Used sphere trace for collision detection.
@@ -61,7 +61,7 @@ Attaching to the wall
 * Used a world offset to ensure the character snaps to the wall at a certain distance.
 
 
-old notes (delte later)
+old notes (delete later)
 - new player character added so the code from the previous wall running doesnt interfere with this one
 - added wall detection
 - enumeration

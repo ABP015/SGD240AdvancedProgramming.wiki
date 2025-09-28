@@ -51,8 +51,6 @@ Wall Detection
 * Multiplied the actor's right vector by a new float DistanceToWall to set the trace to determine which side the wall is on. Duplicate the trace and multiply one by negative 1, so there are separate traces for the left and right side of the player character. This creates a collision detection on either side of the player.
 * Created an enum for enumerators left and right to determine if the player character is on the left wall or the right wall, utilising the traces.
 
-
-
 Attaching to the wall
 
 * In BP_ThirdPersonCharacter_CalKestis BeginPlay, promoted the capsule components radius to a variable CapsuleRadius.
@@ -60,8 +58,18 @@ Attaching to the wall
 * Used the break hit result, so if it does hit, it will determine the distance between the character capsule and the wall.
 * Used a world offset to ensure the character snaps to the wall at a certain distance.
 
+###Commit 10: Gravity
 
-old notes (delete later)
+Wall Running and Timer
+
+* Used a wall trace normal and the cross product to ensure the player is facing the correct direction when on the wall using a select float. 
+* Made a vector using only the x and y, as the z is not needed yet, and set the movement mode to flying when the player character is attached to the wall. 
+* Set a timer by a new event, MoveAlongWall, looped the timer, and adjusted the time as needed. Player can now run along the wall.
+* Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time), then called a new function StopWallRun.
+
+
+
+#old notes (delete later)
 - new player character added so the code from the previous wall running doesnt interfere with this one
 - added wall detection
 - enumeration

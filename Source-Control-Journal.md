@@ -60,6 +60,8 @@ Attaching to the wall
 * Used the break hit result, so if it does hit, it will determine the distance between the character capsule and the wall.
 * Used a world offset to ensure the character snaps to the wall at a certain distance.
 
+
+old notes (delte later)
 - new player character added so the code from the previous wall running doesnt interfere with this one
 - added wall detection
 - enumeration

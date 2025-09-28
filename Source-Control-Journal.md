@@ -35,11 +35,11 @@ Detaching from the wall
 
 * Ran into an issue where the character will only walk in a circle when on the wall. I later found the issue and detached it from the rest of the blurprints.
 
-### Commit 3
-*  Player character now follows the direction of the camera when running on walls.
+### Commit 3 (Inactive Branch)
 *  Player character can now run along a sphere
-*  encountered a bug where the player character will detach from the wall
-*  fixed the issue of player characters' rotation not going back to normal when detaching from the wall
+*  Encountered a bug where the player character will detach from the wall
+*  Fixed the issue of player characters' rotation not going back to normal when detaching from the wall
+*  Encountered a few issues whilst working on this section so I decided to branch from an earlier commit and continue from there.
 
 ## Sprint 3
 ## Commit notes

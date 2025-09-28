@@ -34,7 +34,7 @@ Detaching from the wall
 * Used the forward vector of the camera to configure the controls so the player character follows the direction the camera is facing when on the wall.
 * If the player aims the camera directly at the wall, the character will not move as it is trying to walk “into” the wall. To get around that, I used a select vector to determine if the character's velocity is a certain speed, then set the controls to use either the actor's forward vector or the follow camera. Player character now only uses W and the camera to determine the direction the player character runs when on the wall.
 
-* Ran into an issue where the character will only walk in a circle when on the wall. I later found the issue and detached it from the rest of the blurprints.
+* Ran into an issue where the character will only walk in a circle when on the wall. I later found the issue and detached it from the rest of the blueprints.
 
 ### Commit 3 (Inactive Branch)
 *  Player character can now run along a sphere

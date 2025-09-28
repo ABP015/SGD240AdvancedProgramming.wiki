@@ -80,6 +80,26 @@ Stop Wall Run
 * Set acceleration back to default.
 * This sets movement and acceleration back to default when the player is no longer running along a wall.
 
+### Commit 12: Arc The Run
+
+Ending the wall run
+
+* In the MoveAlongWall function, called StopWallRun, set the movement mode to falling if OnWall is false.
+* Branched from MoveAlongWall, and using velocity and vector length, if it's greater than .5 (less than .5 would be standing still, eg, stopped by an obstacle), if set to true, continue wall run, etc. If set to false, it calls StopWallRun.
+
+Arcing the run
+
+* Created a float ArcAmount and a Boolean ArcRun. Connect the ArcRun to a select float and connect that to the z value.
+* Created 2 floats, one CurrentWallRunDuration and DropOffTime (set to 1)
+* Set the CurrentWallRunDuration
+* If the  CurrentWallRunDuration is greater than the drop off time, then subtract the  CurrentWallRunDuration from the DropOffTime and multiply that by the arc amount. Set ArcRun to true and plugged it into the Z axis. This creates an arc when running on the wall.
+* In StopWallRun and set CurrentWallRunDuration to 0 so the timer for the wall run duration resets every time the player character jumps between walls.
+
+Jumping between walls
+
+* In MoveAlongWall, connected ArcRun to the branch (as it will check if we are arcing the run), if it's false, go to trace.
+* If it's true, I used another branch (to check if the player is still in the air). If true, connected it to the trace. If false, called StopWallRun (set to walking).
+* To check if the player is still in the air, I used the velocity, and if the z value is not = to 0, then the player is still in the air. Using the DropOffTime (add 1 second to the DropOffTime), and if it's greater than the current wall run duration. Connected both to an OR condition and then attached that to the branch. Now it will only check if the z-axis is greater than 0 after the wall run has begun to prevent the player character from detaching from the wall prematurely.
 
 
 #old notes (delete later)

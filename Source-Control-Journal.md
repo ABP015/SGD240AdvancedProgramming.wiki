@@ -100,3 +100,16 @@ Jumping between walls
 * In MoveAlongWall, connected ArcRun to the branch (as it will check if we are arcing the run), if it's false, go to trace.
 * If it's true, I used another branch (to check if the player is still in the air). If true, connected it to the trace. If false, called StopWallRun (set to walking).
 * To check if the player is still in the air, I used the velocity, and if the z value is not = to 0, then the player is still in the air. Using the DropOffTime (add 1 second to the DropOffTime), and if it's greater than the current wall run duration. Connected both to an OR condition and then attached that to the branch. Now it will only check if the z-axis is greater than 0 after the wall run has begun to prevent the player character from detaching from the wall prematurely.
+
+### Commit 13: Jumping Between Walls
+
+* The player character can no longer use WASD when running along a wall and will only run in the direction they are facing.
+* Jumping between walls now works much better.
+
+### Commit 14: Free wall run, ground snap, and Sphere.
+
+For the Spider-Man wall run, I 
+
+* Fixed the issue of free wall running in a circle.
+* The player character can now snap on/off the sphere.
+* The player character now automatically snaps to the ground when close.

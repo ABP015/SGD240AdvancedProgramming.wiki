@@ -64,8 +64,21 @@ Wall Running and Timer
 
 * Used a wall trace normal and the cross product to ensure the player is facing the correct direction when on the wall using a select float. 
 * Made a vector using only the x and y, as the z is not needed yet, and set the movement mode to flying when the player character is attached to the wall. 
-* Set a timer by a new event, MoveAlongWall, looped the timer, and adjusted the time as needed. Player can now run along the wall.
-* Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time), then called a new function StopWallRun.
+* Set a timer by a new event, MoveAlongWall, looped the timer, and adjusted the time as needed. The player can now run along the wall.
+* Promoted the timer to a variable RunTimer, and added a delay. Created a new variable, RunDuration (controls how long the player is on the wall before falling off, and I had to adjust the values a few times to get the player to stay on the wall for a reasonable amount of time), I called a new function, StopWallRun.
+
+Start Wall Run
+
+* Created a new event StartWallRun, and if wall running is set to true, movement mode will be changed to flying.
+* Called StartWallRun before the timer by event MoveAlongWall
+* Changed the acceleration and max fly speed of the Player Character to 2000 when on the wall, so the player runs slightly faster than normal on the wall
+
+Stop Wall Run
+
+* Created a new function, StopWallRun, and added a clear and invalidate timer. Set the wall running.
+* When StopWallRun is set to true, changed max walk speed back to its default value (600), and created an enum for movement mode and set the movement mode back to falling when the timer ends.
+* Set acceleration back to default.
+* This sets movement and acceleration back to default when the player is no longer running along a wall.
 
 
 

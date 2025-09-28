@@ -21,7 +21,7 @@ Detaching from the wall
 * Created a new custom event, OffWall. Using the Boolean OnWall, if it's set to false, call OffWall and set gravity direction, rotation, and walk speed back to default.
 * Configure jump input so that when OnWall is true and the jump button (spacebar) is pressed, OffWall is called.
 
-## Sprint 2
+## Sprint 2: Continuing Spiderman
 ### Commit 2
  Configuring movement controls
 

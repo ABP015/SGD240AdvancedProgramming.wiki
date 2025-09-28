@@ -41,7 +41,7 @@ Detaching from the wall
 *  Fixed the issue of player characters' rotation not going back to normal when detaching from the wall
 *  Encountered a few issues whilst working on this section, so I decided to branch from an earlier commit and continue from there. I didn't roll back and delete it as I was planning to go back and fix it later.
 
-## Sprint 3
+## Sprint 3: Cal Kestis
 ## Commit notes
 - new player character added so the code from the previous wall running doesnt interfere with this one
 - added wall detection
